@@ -102,15 +102,32 @@ public class Main {
     //------------------------------------------------------------------------------------------------------------------
 
     //Creates a grid of x * y
-    public static WeightedNode[][] gridCreator(int x, int y) {
+    public static WeightedNode[][] gridCreator(int x, int y, boolean namedCities) {
 
         WeightedNode[][] grid = new WeightedNode[y][x];
         int counter = 1;
 
+        String[] prefixes = {
+                "Nord", "Syd", "Øster", "Vester",
+                "Skov", "Sø", "Bakke", "Hede"
+        };
+
+        String[] suffixes = {
+                "by", "borg", "sted", "dal",
+                "lund", "havn", "holm", "købing"
+        };
+
         for (int row = 0; row < y; row++) {
             for (int col = 0; col < x; col++) {
 
-                grid[row][col] = new WeightedNode(String.valueOf(counter++), col, row);
+                String name = String.valueOf(counter++);
+
+                if (namedCities) {
+                    name = prefixes[row % prefixes.length]
+                            + suffixes[col % suffixes.length];
+                }
+
+                grid[row][col] = new WeightedNode(name, col, row);
             }
         }
 
@@ -157,8 +174,8 @@ public class Main {
 
     public static void main(String[] args) {
 
-        WeightedNode[][] dijkstraGrid = gridCreator(4,4);
-        WeightedNode[][] aStarGrid = Main.gridCreator(8, 8);
+        WeightedNode[][] dijkstraGrid = gridCreator(4,4, false);
+        WeightedNode[][] aStarGrid = Main.gridCreator(8, 8, true);
 
         connectNodes(dijkstraGrid);
         connectNodes(aStarGrid);
@@ -167,9 +184,8 @@ public class Main {
         System.out.println("Dijkstra");
         findShortestPath(dijkstraGrid[0][0], dijkstraGrid[dijkstraGrid.length - 1][dijkstraGrid[0].length - 1]);
 
-        System.out.println("\n");
         //A*
-        System.out.println("A*:");
+        System.out.println("\nA*:");
         AStar.findShortestPath(aStarGrid[0][0], aStarGrid[aStarGrid.length - 1][aStarGrid[0].length - 1]);
     }
 }
