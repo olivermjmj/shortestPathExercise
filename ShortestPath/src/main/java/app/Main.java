@@ -35,7 +35,7 @@ public class Main {
 
         while (!queue.isEmpty()) {
 
-            NodeWithDist current =queue.poll();
+            NodeWithDist current = queue.poll();
 
             if (current.node.equals(destination)) {
                 break;
@@ -123,8 +123,7 @@ public class Main {
                 String name = String.valueOf(counter++);
 
                 if (namedCities) {
-                    name = prefixes[row % prefixes.length]
-                            + suffixes[col % suffixes.length];
+                    name = prefixes[row % prefixes.length] + suffixes[col % suffixes.length];
                 }
 
                 grid[row][col] = new WeightedNode(name, col, row);
