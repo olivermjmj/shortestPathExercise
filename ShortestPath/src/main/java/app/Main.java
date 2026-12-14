@@ -75,6 +75,7 @@ public class Main {
             Map<WeightedNode, Integer> dist) {
 
         if (!dist.containsKey(destination)) {
+
             System.out.println("No path found");
             return;
         }
@@ -83,6 +84,7 @@ public class Main {
         WeightedNode current = destination;
 
         while (current != null) {
+
             path.add(current);
             current = prev.get(current);
         }
@@ -92,6 +94,7 @@ public class Main {
         System.out.println("Shortest path:");
 
         for (WeightedNode node : path) {
+
             System.out.print(node.getName() + " ");
         }
 
@@ -108,11 +111,13 @@ public class Main {
         int counter = 1;
 
         String[] prefixes = {
+
                 "Nord", "Syd", "Øster", "Vester",
                 "Skov", "Sø", "Bakke", "Hede"
         };
 
         String[] suffixes = {
+
                 "by", "borg", "sted", "dal",
                 "lund", "havn", "holm", "købing"
         };
