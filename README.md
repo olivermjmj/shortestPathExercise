@@ -89,8 +89,7 @@ The priority queue selects the node with the lowest f value. Relaxation still co
 ### Manhattan Distance
 
 ```java
-Math.abs(current.getX() - destination.getX())
-    + Math.abs(current.getY() - destination.getY());
+Math.abs(current.getX() - destination.getX()) + Math.abs(current.getY() - destination.getY());
 ```
 
 Manhattan Distance is an admissible and consistent heuristic for this grid because movement is limited to four directions and every edge costs at least 1. It never overestimates the remaining cost.
