@@ -1,5 +1,11 @@
 # Graphs and Shortest Path
 
+## Interactive exam visualization
+
+The buildless website is in [`docs/`](docs/index.html). Open `docs/index.html` in a modern browser, or serve the repository as static files. It mirrors the Java grid connection order and seeded edge weights, and offers step controls for graph traversal, Dijkstra, A*, and a same-grid comparison.
+
+To publish it with GitHub Pages, open the repository's **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/docs**, then save. No build step or backend is needed.
+
 ## Purpose
 
 This project implements Dijkstra and A* to find the shortest path in a directed, weighted graph. Nodes represent locations, edges represent connections, and weights represent travel costs.
